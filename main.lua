@@ -12,8 +12,12 @@ local ceilingY = 0
 local gravity_flip = false
 local camera_x = 0
 local timer = 0
+local bg
 
 
+function love.load()
+    bg = love.graphics.newImage("bg.png")
+end
 
 function love.update(dt)
     x = x + velocity_x*dt
@@ -91,6 +95,16 @@ end
 
 
 function love.draw()
+    local width = love.graphics.getWidth()
+    local height = love.graphics.getHeight()
+    local sx = width/ bg:getWidth()
+    local sy = height/  bg:getHeight()
+    local bgx = -(camera_x%width)
+
+    
+    love.graphics.setColor(1,1,1)
+    love.graphics.draw(bg,bgx ,0 ,0, sx, sy)
+    love.graphics.draw(bg, bgx+width,0,0,sx,sy)
     love.graphics.push()
     love.graphics.translate(-camera_x,0)
     love.graphics.setColor(0.2, 0.8, 0.2)
