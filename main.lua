@@ -1,8 +1,8 @@
 local x = 400                                                                                                                                                                          
 local y = 300
-local radius = 20
+local radius = 20 
 local velocity_y = 0
-local gravity = 1000
+local gravity = 1000*3
 
 local floorY = 500
 
@@ -18,7 +18,7 @@ local sprites= {}
 local frame = 1
 local anim_timer = 0
 local anim_speed = 0.1
-
+local sprite_y = 3
 
 function love.load()
     for i = 1, 7 do
@@ -40,9 +40,11 @@ function love.update(dt)
 
     if gravity_flip == false then
         velocity_y = velocity_y + gravity*dt
+        sprite_y =3
 
     elseif gravity_flip == true then
         velocity_y = velocity_y -gravity*dt
+        sprite_y = -3
     end
     
 
@@ -129,7 +131,7 @@ function love.draw()
     love.graphics.rectangle("fill", camera_x, ceilingY, love.graphics.getWidth()*2, 20)
 
     love.graphics.setColor(1,1,1)
-    love.graphics.draw(sprites[frame], x, y,0,3,3 )
+    love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
 
 end 
