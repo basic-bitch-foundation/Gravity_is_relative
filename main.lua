@@ -29,7 +29,9 @@ local max_gap= 600
 local min_height = 60 
 local max_height = 240
  require("menu")
- local play = false
+local play = false
+local game_over = false
+
 
 
 
@@ -78,11 +80,28 @@ function love.load()
     end
     bg = love.graphics.newImage("bg.png")
     love.graphics.setNewFont(24)
+    gameover =love.graphics.newImage("gameover.png")
+    canvas = love.graphics.newCanvas()
+    blur= love.graphics.newShader([[vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen){
+    vec2 p  = 3.0/ love_ScreenSize.xy;
+    vec4 c= Texel(tex, uv) * 0.4;
+    c+= Texel (tex, uv + vec2(p.x,0)) * 0.15;
+    c+= Texel(tex, uv - vec2(p.x,0)) * 0.15;
+    c+= Texel(tex, uv + vec2(0,p.y)) * 0.15;
+    c+= Texel(tex, uv - vec2(0,p.y)) * 0.15;
+    return c* color;
+
+    
+    }
+
+
+
+    ]])
 end
 
 
 function love.update(dt)
-    if play == false then
+    if play == false or game_over == true then
         return
     end
     
@@ -125,6 +144,9 @@ function love.update(dt)
     
 
 function love.keypressed(key)
+    if game_over == true then 
+        return 
+    end
         if key == "space" and  gravity_flip == false then
             
             gravity_flip = true
@@ -165,7 +187,7 @@ end
     end
     for i, pillar in ipairs(pillars) do 
         if x + radius > pillar.x and x- radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
-            love.event.quit("restart")
+            game_over = true
             return
         end
         
@@ -204,6 +226,10 @@ function love.draw()
         menu_draw()
         return
     end
+    if game_over == true then 
+        love.graphics.setCanvas(canvas)
+        love.graphics.clear()
+    end
 
 
 
@@ -239,13 +265,57 @@ function love.draw()
     love.graphics.print("coins:" .. coin_count, 2,35)
     love.graphics.setColor(1,1,1)
 
+    if game_over == true then 
+        love.graphics.setCanvas()
+
+
+        love.graphics.setShader(blur)
+        love.graphics.draw(canvas,0,0)
+        love.graphics.setShader()
+        
+        love.graphics.setColor(0,0,0,0.3)
+        love.graphics.rectangle("fill",0,0,800,600)
+
+        love.graphics.setColor(1,1,1)
+        love.graphics.draw(gameover, width/2, height/2-65,0,1,1,gameover:getWidth()/2,gameover:getHeight()/2)
+        love.graphics.rectangle('fill', 290,345,220,50,10)
+
+        love.graphics.setColor(0,0,0)
+        love.graphics.printf("lemme try !", 290,355,220, "center")
+        love.graphics.setColor(1,1,1)
+    end
+
 end 
 
 function love.mousepressed(mx,my,button)
-    local x = love.graphics.getWidth()/2
-    local y = love.graphics.getHeight()/2
+    
 
-    if button == 1 and mx >= x-30 and mx <= x +30 and my >= y-40 and my <= y+40 then
+    if play== false and button ==1 and mx >= 370 and mx <= 430 and my >= 260 and my <= 340 then
         play = true
     end
+
+    if game_over == true and button == 1 then 
+        if mx >= 290 and mx <= 510 and my >= 345 and my <= 395 then
+            x = 400 
+            y=300
+            velocity_x = 0
+            velocity_y = 0
+            gravity_flip=false
+            camera_x=0
+            timer=0
+            frame=1
+            anim_timer= 0
+            sprite_y = 3
+            pillars= {}
+            coins = {}
+            pillar_gap = 1000
+            coin_count =0
+            game_over = false
+        end
+    end
+
+
+
+    
+
 end
