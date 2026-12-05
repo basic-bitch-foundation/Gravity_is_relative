@@ -4,7 +4,7 @@ local radius = 20
 local velocity_y = 0
 local gravity = 1000*3
 
-local floorY = 500
+local floorY = 580
 
 local velocity_x = 0 
 local speed = 400
@@ -25,9 +25,13 @@ local pillars = {}
 local pillar_width = 40
 local pillar_gap = 1000
 local min_gap = 300
-local max_gap
+local max_gap= 600
+local min_height = 60 
+local max_height = 240
+ 
 
 
+local game_over = false
 function love.load()
 
     function pillar()
@@ -36,16 +40,17 @@ function love.load()
         local side = math.random(1,2)
 
         if side ==1 then
-            pilar_y = floorY- height
+            pillar_y = floorY- height
         else 
             pillar_y = ceilingY +20
         end
         table.insert(pillars, {
-            x = next_pillar_x, y = pillar_y, height = height
+            x = pillar_gap, y = pillar_y, height = height
         })
 
-        next_pillar_x = next_pillar_x + pillar_width+ math.random(min_gap, max)
-        table.insert(pillars, { x = next_pillar})
+        pillar_gap = pillar_gap + pillar_width+ math.random(min_gap, max_gap)
+    end
+        
     for i = 1, 7 do
         sprites[i] = love.graphics.newImage(i..".png")
     end
@@ -54,6 +59,9 @@ end
 
 
 function love.update(dt)
+    if game_over then
+        return
+    end
     anim_timer =  anim_timer+dt
     if anim_timer >= anim_speed then 
         frame = (frame %7) +1
@@ -61,6 +69,14 @@ function love.update(dt)
     end
     x = x + velocity_x*dt
     camera_x = x- 400
+    while pillar_gap < camera_x + love.graphics.getWidth() + 600 do 
+        pillar()
+    end
+    for i = #pillars, 1, -1 do 
+        if pillars[i].x + pillar_width < camera_x then
+            table.remove(pillars,i)
+        end
+    end
     timer = timer + dt
 
     if gravity_flip == false then
@@ -153,6 +169,9 @@ function love.draw()
     love.graphics.rectangle("fill", camera_x, floorY, love.graphics.getWidth()*2, 20)
     love.graphics.setColor(0.2, 0.8, 0.2)
     love.graphics.rectangle("fill", camera_x, ceilingY, love.graphics.getWidth()*2, 20)
+    for i, pillar in ipairs(pillars) do
+        love.graphics.rectangle("fill", pillar.x, pillar.y, pillar_width, pillar.height)
+    end
 
     love.graphics.setColor(1,1,1)
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
