@@ -17,10 +17,35 @@ local bg
 local sprites= {}
 local frame = 1
 local anim_timer = 0
-local anim_speed = 0.1
+local anim_speed = 1/12
 local sprite_y = 3
 
+
+local pillars = {}
+local pillar_width = 40
+local pillar_gap = 1000
+local min_gap = 300
+local max_gap
+
+
 function love.load()
+
+    function pillar()
+        local height= math.random(min_height , max_height)
+        local pillar_y
+        local side = math.random(1,2)
+
+        if side ==1 then
+            pilar_y = floorY- height
+        else 
+            pillar_y = ceilingY +20
+        end
+        table.insert(pillars, {
+            x = next_pillar_x, y = pillar_y, height = height
+        })
+
+        next_pillar_x = next_pillar_x + pillar_width+ math.random(min_gap, max)
+        table.insert(pillars, { x = next_pillar})
     for i = 1, 7 do
         sprites[i] = love.graphics.newImage(i..".png")
     end
@@ -29,7 +54,7 @@ end
 
 
 function love.update(dt)
-    anim_timer = anim_timer + speed
+    anim_timer =  anim_timer+dt
     if anim_timer >= anim_speed then 
         frame = (frame %7) +1
         anim_timer = anim_timer -anim_speed
@@ -46,7 +71,6 @@ function love.update(dt)
         velocity_y = velocity_y -gravity*dt
         sprite_y = -3
     end
-    
 
     
 
