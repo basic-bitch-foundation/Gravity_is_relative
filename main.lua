@@ -2,12 +2,12 @@ local x = 400
 local y = 300
 local radius = 20 
 local velocity_y = 0
-local gravity = 1000*3
+local gravity = 1000*6
 
 local floorY = 580
 
 local velocity_x = 0 
-local speed = 400
+local speed = 300
 local ceilingY = 0
 local gravity_flip = false
 local camera_x = 0
@@ -48,7 +48,6 @@ function love.load()
         local pillar_y
         local side = math.random(1,2)
 
-
         if side ==1 then
             pillar_y = floorY- height
         else 
@@ -78,6 +77,7 @@ function love.load()
         sprites[i] = love.graphics.newImage(i..".png")
     end
     bg = love.graphics.newImage("bg.png")
+    love.graphics.setNewFont(24)
 end
 
 
@@ -142,7 +142,7 @@ function love.keypressed(key)
 end
 
     if timer >= 3 then
-        velocity_x = speed
+        velocity_x = speed *1.1  ^((timer-3)/60)
     end
 
 
@@ -236,7 +236,7 @@ function love.draw()
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
     love.graphics.setColor(1,0.84,0)
-    love.graphics.print("coins:" .. coin_count, 2,35, 0 ,2, 2)
+    love.graphics.print("coins:" .. coin_count, 2,35)
     love.graphics.setColor(1,1,1)
 
 end 
