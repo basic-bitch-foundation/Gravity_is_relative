@@ -28,7 +28,8 @@ local min_gap = 300
 local max_gap= 600
 local min_height = 60 
 local max_height = 240
- 
+ require("menu")
+ local play = false
 
 
 
@@ -81,6 +82,9 @@ end
 
 
 function love.update(dt)
+    if play == false then
+        return
+    end
     
 
     anim_timer =  anim_timer+dt
@@ -196,6 +200,12 @@ end
 
 
 function love.draw()
+    if play == false then
+        menu_draw()
+        return
+    end
+
+
 
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
@@ -230,3 +240,12 @@ function love.draw()
     love.graphics.setColor(1,1,1)
 
 end 
+
+function love.mousepressed(mx,my,button)
+    local x = love.graphics.getWidth()/2
+    local y = love.graphics.getHeight()/2
+
+    if button == 1 and mx >= x-30 and mx <= x +30 and my >= y-40 and my <= y+40 then
+        play = true
+    end
+end
