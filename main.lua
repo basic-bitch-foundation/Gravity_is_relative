@@ -31,13 +31,22 @@ local max_height = 240
  
 
 
-local game_over = false
+
+
+
+local coins = {}
+local coin_radius = 10
+local coin_count = 0
+
+
+
 function love.load()
 
     function pillar()
         local height= math.random(min_height , max_height)
         local pillar_y
         local side = math.random(1,2)
+
 
         if side ==1 then
             pillar_y = floorY- height
@@ -48,7 +57,20 @@ function love.load()
             x = pillar_gap, y = pillar_y, height = height
         })
 
-        pillar_gap = pillar_gap + pillar_width+ math.random(min_gap, max_gap)
+        local gap = math.random(min_gap, max_gap)
+        local coin_y
+        if math.random(1,2) ==1 then
+            coin_y = floorY - radius
+        else 
+            coin_y = ceilingY +20  +radius
+        end
+        for i = 1 ,3 do 
+            table.insert(coins, {
+                x = pillar_gap +pillar_width + gap* i/4, y = coin_y
+
+            })
+        end
+        pillar_gap = pillar_gap +pillar_width + gap
     end
         
     for i = 1, 7 do
@@ -59,9 +81,8 @@ end
 
 
 function love.update(dt)
-    if game_over then
-        return
-    end
+    
+
     anim_timer =  anim_timer+dt
     if anim_timer >= anim_speed then 
         frame = (frame %7) +1
@@ -78,6 +99,8 @@ function love.update(dt)
         end
     end
     timer = timer + dt
+
+    
 
     if gravity_flip == false then
         velocity_y = velocity_y + gravity*dt
@@ -97,7 +120,7 @@ function love.update(dt)
 
     
 
-    function love.keypressed(key)
+function love.keypressed(key)
         if key == "space" and  gravity_flip == false then
             
             gravity_flip = true
@@ -112,7 +135,7 @@ function love.update(dt)
         
 
         end
-    end
+end
 
     if timer >= 3 then
         velocity_x = speed
@@ -135,6 +158,27 @@ function love.update(dt)
         y = ceilingY + radius+ 20
         velocity_y = 0
         
+    end
+    for i, pillar in ipairs(pillars) do 
+        if x + radius > pillar.x and x- radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
+            love.event.quit("restart")
+            return
+        end
+        
+    end
+    for i = #coins, 1, -1 do
+        local coin = coins[i]
+        local dx = x - coin.x 
+        local dy = y - coin.y 
+        local distance = math.sqrt(dx*dx + dy*dy)
+        if distance <= radius + coin_radius then
+            coin_count = coin_count +1 
+            table.remove(coins, i)
+             
+
+        elseif coin.x + coin_radius < camera_x then
+            table.remove(coins,i)
+        end
     end
 
 
@@ -172,9 +216,17 @@ function love.draw()
     for i, pillar in ipairs(pillars) do
         love.graphics.rectangle("fill", pillar.x, pillar.y, pillar_width, pillar.height)
     end
+    love.graphics.setColor(1,0.84,0)
+
+    for i, coin in ipairs(coins)do 
+        love.graphics.circle("fill", coin.x, coin.y, coin_radius)
+    end
 
     love.graphics.setColor(1,1,1)
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
+    love.graphics.setColor(1,0.84,0)
+    love.graphics.print("coins:" .. coin_count, 2,35, 0 ,2, 2)
+    love.graphics.setColor(1,1,1)
 
 end 
