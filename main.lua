@@ -28,7 +28,8 @@ local min_gap = 300
 local max_gap= 600
 local min_height = 60 
 local max_height = 240
- require("menu")
+require("menu")
+require("potion")
 local play = false
 local game_over = false
 
@@ -134,7 +135,7 @@ function love.update(dt)
         sprite_y = -3
     end
 
-    
+ 
 
     
     
@@ -186,12 +187,15 @@ end
         
     end
     for i, pillar in ipairs(pillars) do 
-        if x + radius > pillar.x and x- radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
+        if x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
             game_over = true
             return
         end
         
     end
+    potion_timer(dt)
+    potion_collect(x,y,radius)
+    potion_coin(coins,x,y)
     for i = #coins, 1, -1 do
         local coin = coins[i]
         local dx = x - coin.x 
@@ -244,6 +248,9 @@ function love.draw()
     love.graphics.draw(bg,bgx ,0 ,0, sx, sy)
     love.graphics.draw(bg, bgx+width,0,0,sx,sy)
     love.graphics.push()
+
+
+
     love.graphics.translate(-camera_x,0)
     love.graphics.setColor(0.2, 0.8, 0.2)
     love.graphics.rectangle("fill", camera_x, floorY, love.graphics.getWidth()*2, 20)
@@ -257,10 +264,16 @@ function love.draw()
     for i, coin in ipairs(coins)do 
         love.graphics.circle("fill", coin.x, coin.y, coin_radius)
     end
+    potion_draw()
 
     love.graphics.setColor(1,1,1)
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
+
+
+
+
+    potion_bar()
     love.graphics.setColor(1,0.84,0)
     love.graphics.print("coins:" .. coin_count, 2,35)
     love.graphics.setColor(1,1,1)
@@ -317,5 +330,4 @@ function love.mousepressed(mx,my,button)
 
 
     
-
 end
