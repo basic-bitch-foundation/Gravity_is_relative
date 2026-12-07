@@ -5,7 +5,7 @@ local potion = {
     collected = false,
     time = 0,
     magnet_radius = 250,
-    coin_spd
+    coin_spd = 800
 }
 
 function potion_draw()
@@ -31,7 +31,7 @@ end
 function potion_timer(dt)
     if potion.time > 0 then
         potion.time = potion.time - dt
-    end 
+    end
 end
 
 
@@ -51,21 +51,35 @@ end
 
 
 
-function potion_coin(coins,x,y)
-    if potion.time > 0 then
-        for i, coin in ipairs(coins) do 
-            local dx = x - coin.x
-             
-            local dy = y - coin.y 
-            local distance = math.sqrt(dx*dx + dy*dy)
-            if distance <= potion.magnet_radius then
-                coin.attracted = true
-                local travel = distance / potion.coin_spd
+function potion_coin(coins,x,y,velocity_x, velocity_y,dt)
+    for i, coin in ipairs(coins) do
+        local dx = x - coin.x 
+        local dy = y - coin.y
+        local distance = math.sqrt(dx*dx + dy*dy)
+
+        if potion.time>0 and distance <= potion.magnet_radius then
+            coin.attracted = true
+        end
+        if coin.attracted and distance > 5 then
+            local travel = distance / potion.coin_spd
+            local future_x = x + velocity_x  * travel
+            local future_y = y+ velocity_y *travel
+            dx = future_x -coin.x
+            
+            dy = future_y - coin.y
+            local length = math.sqrt(dx*dx + dy*dy)
+            if length > 0 then 
+                coin.vx = dx /length * potion.coin_spd
+                coin.vy = dy /length* potion.coin_spd
+                coin.x = coin.x + coin.vx*dt
+                coin.y = coin.y + coin.vy *dt
             end
         end
     end
-
-
 end
+            
+
+
+
 
    

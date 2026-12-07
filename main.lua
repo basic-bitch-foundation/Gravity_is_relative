@@ -42,8 +42,6 @@ local coins = {}
 local coin_radius = 10
 local coin_count = 0
 
-
-
 function love.load()
 
     function pillar()
@@ -156,7 +154,7 @@ function love.keypressed(key)
         elseif key == "space" and  gravity_flip == true then
             
             
-            gravity_flip = false
+            gravity_flip = false  
 
             
         
@@ -195,13 +193,13 @@ end
     end
     potion_timer(dt)
     potion_collect(x,y,radius)
-    potion_coin(coins,x,y)
+    potion_coin(coins,x,y,velocity_x,velocity_y,dt)
     for i = #coins, 1, -1 do
         local coin = coins[i]
         local dx = x - coin.x 
         local dy = y - coin.y 
         local distance = math.sqrt(dx*dx + dy*dy)
-        if distance <= radius + coin_radius then
+        if  (coin.attracted and distance <= 5) or (not coin.attracted and distance <= radius + coin_radius)then
             coin_count = coin_count +1 
             table.remove(coins, i)
              
@@ -220,7 +218,8 @@ end
 
 
 end
-
+the potion there wil be radius anround player ifivisble circle, now like the circle
+whatever coins come runs to 
 
 
 
@@ -235,7 +234,7 @@ function love.draw()
         love.graphics.clear()
     end
 
-
+ 
 
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
@@ -269,6 +268,7 @@ function love.draw()
     love.graphics.setColor(1,1,1)
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
+
 
 
 
@@ -329,5 +329,4 @@ function love.mousepressed(mx,my,button)
 
 
 
-    
-end
+    end
