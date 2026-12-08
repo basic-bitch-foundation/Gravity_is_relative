@@ -77,7 +77,10 @@ function potion_coin(coins,x,y,velocity_x, velocity_y,dt)
         end
     end
 end
-            
+function coin_reset()
+    potion.collected =false
+    potion.time = 0
+end   
 
 
 

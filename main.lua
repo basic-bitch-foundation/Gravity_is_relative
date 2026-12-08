@@ -28,8 +28,18 @@ local min_gap = 300
 local max_gap= 600
 local min_height = 60 
 local max_height = 240
+
+
+
+
+
 require("menu")
 require("potion")
+
+require("inv")
+
+
+
 local play = false
 local game_over = false
 
@@ -81,7 +91,14 @@ function love.load()
     love.graphics.setNewFont(24)
     gameover =love.graphics.newImage("gameover.png")
     canvas = love.graphics.newCanvas()
+    
+    
+    
+    
     blur= love.graphics.newShader([[vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen){
+    
+    
+    
     vec2 p  = 3.0/ love_ScreenSize.xy;
     vec4 c= Texel(tex, uv) * 0.4;
     c+= Texel (tex, uv + vec2(p.x,0)) * 0.15;
@@ -185,15 +202,34 @@ end
         
     end
     for i, pillar in ipairs(pillars) do 
-        if x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
+        if inv_on()==false and x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
             game_over = true
             return
         end
         
     end
+    
+    
+    
+    
+    
+    
+    
+    
+    
     potion_timer(dt)
     potion_collect(x,y,radius)
     potion_coin(coins,x,y,velocity_x,velocity_y,dt)
+
+    inv_timer(dt)
+    inv_collect(x,y,radius)
+    
+    
+    
+    
+    
+    
+    
     for i = #coins, 1, -1 do
         local coin = coins[i]
         local dx = x - coin.x 
@@ -218,8 +254,7 @@ end
 
 
 end
-the potion there wil be radius anround player ifivisble circle, now like the circle
-whatever coins come runs to 
+
 
 
 
@@ -255,15 +290,32 @@ function love.draw()
     love.graphics.rectangle("fill", camera_x, floorY, love.graphics.getWidth()*2, 20)
     love.graphics.setColor(0.2, 0.8, 0.2)
     love.graphics.rectangle("fill", camera_x, ceilingY, love.graphics.getWidth()*2, 20)
+    
+    
+    
     for i, pillar in ipairs(pillars) do
         love.graphics.rectangle("fill", pillar.x, pillar.y, pillar_width, pillar.height)
     end
     love.graphics.setColor(1,0.84,0)
 
+    
+    
+    
+    
     for i, coin in ipairs(coins)do 
         love.graphics.circle("fill", coin.x, coin.y, coin_radius)
     end
+    
+    
+    
     potion_draw()
+    inv_draw()
+
+
+
+
+
+
 
     love.graphics.setColor(1,1,1)
     love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
@@ -274,6 +326,14 @@ function love.draw()
 
 
     potion_bar()
+    inv_bar()
+
+
+
+
+
+
+
     love.graphics.setColor(1,0.84,0)
     love.graphics.print("coins:" .. coin_count, 2,35)
     love.graphics.setColor(1,1,1)
@@ -323,10 +383,21 @@ function love.mousepressed(mx,my,button)
             coins = {}
             pillar_gap = 1000
             coin_count =0
+            
             game_over = false
+
+
+
+
+
+            
+
+            coin_reset()
+
+            inv_reset()
         end
     end
 
 
 
-    end
+end
