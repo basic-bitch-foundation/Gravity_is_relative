@@ -35,8 +35,9 @@ local max_height = 240
 
 require("menu")
 require("potion")
-
 require("inv")
+
+require("gravity_booster")
 
 
 
@@ -51,6 +52,8 @@ local game_over = false
 local coins = {}
 local coin_radius = 10
 local coin_count = 0
+
+
 
 function love.load()
 
@@ -142,11 +145,11 @@ function love.update(dt)
     
 
     if gravity_flip == false then
-        velocity_y = velocity_y + gravity*dt
+        velocity_y = velocity_y + gravity*gb_mul()*dt
         sprite_y =3
 
     elseif gravity_flip == true then
-        velocity_y = velocity_y -gravity*dt
+        velocity_y = velocity_y -gravity*gb_mul()*dt
         sprite_y = -3
     end
 
@@ -191,7 +194,7 @@ end
     
 
     if y + radius >= floorY then 
-        y = floorY-radius
+        y = floorY-radius 
         velocity_y = 0
         
     end
@@ -223,6 +226,9 @@ end
 
     inv_timer(dt)
     inv_collect(x,y,radius)
+
+    gb_timer(dt)
+    gb_collect(x,y,radius)
     
     
     
@@ -310,6 +316,7 @@ function love.draw()
     
     potion_draw()
     inv_draw()
+    gb_draw()
 
 
 
@@ -325,10 +332,16 @@ function love.draw()
 
 
 
+    
+    
+    
+    
     potion_bar()
     inv_bar()
+    gb_bar()
 
 
+    
 
 
 
@@ -395,6 +408,7 @@ function love.mousepressed(mx,my,button)
             coin_reset()
 
             inv_reset()
+            gb_reset()
         end
     end
 
