@@ -49,6 +49,8 @@ local game_over = false
 
 
 
+
+
 local coins = {}
 local coin_radius = 10
 local coin_count = 0
@@ -248,7 +250,7 @@ function love.keypressed(key)
         if game_over == true then
             restart()
         elseif play == true then
-            gravity_flip = true
+            gravity_flip = not gravity_flip
         end
     end
 end
