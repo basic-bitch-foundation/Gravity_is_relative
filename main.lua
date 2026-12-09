@@ -38,12 +38,12 @@ require("potion")
 require("inv")
 
 require("gravity_booster")
+require("slow")
 
 
 
 local play = false
 local game_over = false
-
 
 
 
@@ -166,13 +166,14 @@ function love.update(dt)
 
 
     if timer >= 3 then
-        velocity_x = speed *1.1  ^((timer-3)/60)
+        velocity_x = speed *1.1  ^((timer-3)/60) * slow_mul()
     end
 
 
    
             
     y = y + velocity_y*dt
+
 
     
 
@@ -212,6 +213,9 @@ function love.update(dt)
 
     gb_timer(dt)
     gb_collect(x,y,radius)
+    
+    slow_timer(dt)
+    slow_collect(x,y,radius)
     
     
     
@@ -274,7 +278,7 @@ function love.draw()
     local sy = height/  bg:getHeight()
     local bgx = -(camera_x%width)
 
-    
+   
     love.graphics.setColor(1,1,1)
     love.graphics.draw(bg,bgx ,0 ,0, sx, sy)
     love.graphics.draw(bg, bgx+width,0,0,sx,sy)
@@ -303,12 +307,17 @@ function love.draw()
         love.graphics.circle("fill", coin.x, coin.y, coin_radius)
     end
     
+
+    
+    
+    
+    
     
     
     potion_draw()
     inv_draw()
     gb_draw()
-
+    slow_draw()
 
 
 
@@ -330,6 +339,8 @@ function love.draw()
     potion_bar()
     inv_bar()
     gb_bar()
+
+    slow_bar()
 
 
     
@@ -384,6 +395,8 @@ function restart()
 
             inv_reset()
             gb_reset()
+
+            slow_reset()
 end
 function love.mousepressed(mx,my,button)
     
@@ -398,6 +411,8 @@ function love.mousepressed(mx,my,button)
             
 
 
+
+            
 
 
 

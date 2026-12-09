@@ -11,13 +11,13 @@ local gb = {
 function gb_draw()
     if gb.got == false then 
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(gb.img,gb.x,gb.y,0,0.09,0.09)
+        love.graphics.draw(gb.img,gb.x,gb.y,0,0.16,0.16)
     end
 end
 
 function gb_collect(x,y,radius)
-    if gb.got == false and x + radius > gb.x and x - radius < gb.x + gb.img:getWidth()*0.09 and y + radius> gb.y and
-    y - radius < gb.y + gb.img:getHeight()*0.09 then
+    if gb.got == false and x + radius > gb.x and x - radius < gb.x + gb.img:getWidth()*0.16 and y + radius> gb.y and
+    y - radius < gb.y + gb.img:getHeight()*0.16 then
         gb.got = true
         gb.time = 10
     end
