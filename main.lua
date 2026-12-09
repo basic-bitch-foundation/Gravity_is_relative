@@ -162,25 +162,6 @@ function love.update(dt)
 
     
 
-function love.keypressed(key)
-    if game_over == true then 
-        return 
-    end
-        if key == "space" and  gravity_flip == false then
-            
-            gravity_flip = true
-
-
-        elseif key == "space" and  gravity_flip == true then
-            
-            
-            gravity_flip = false  
-
-            
-        
-
-        end
-end
 
     if timer >= 3 then
         velocity_x = speed *1.1  ^((timer-3)/60)
@@ -262,7 +243,15 @@ end
 end
 
 
-
+function love.keypressed(key)
+    if key == "space" then
+        if game_over == true then
+            restart()
+        elseif play == true then
+            gravity_flip = true
+        end
+    end
+end
 
 
 function love.draw()
@@ -372,17 +361,8 @@ function love.draw()
     end
 
 end 
-
-function love.mousepressed(mx,my,button)
-    
-
-    if play== false and button ==1 and mx >= 370 and mx <= 430 and my >= 260 and my <= 340 then
-        play = true
-    end
-
-    if game_over == true and button == 1 then 
-        if mx >= 290 and mx <= 510 and my >= 345 and my <= 395 then
-            x = 400 
+function restart()
+    x = 400 
             y=300
             velocity_x = 0
             velocity_y = 0
@@ -398,6 +378,22 @@ function love.mousepressed(mx,my,button)
             coin_count =0
             
             game_over = false
+            coin_reset()
+
+            inv_reset()
+            gb_reset()
+end
+function love.mousepressed(mx,my,button)
+    
+
+    if play== false and button ==1 and mx >= 370 and mx <= 430 and my >= 260 and my <= 340 then
+        play = true
+    end
+
+    if game_over == true and button == 1 then 
+        if mx >= 290 and mx <= 510 and my >= 345 and my <= 395 then
+            restart()
+            
 
 
 
@@ -405,10 +401,7 @@ function love.mousepressed(mx,my,button)
 
             
 
-            coin_reset()
-
-            inv_reset()
-            gb_reset()
+            
         end
     end
 
