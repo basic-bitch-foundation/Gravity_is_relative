@@ -16,6 +16,7 @@ function slow_collect(x,y,radius)
     y+ radius > slow.y and y- radius < slow.y + slow.img:getHeight()*0.05 then
         slow.got = true
         slow.time = 10
+        stat_add()
     end
 end
 

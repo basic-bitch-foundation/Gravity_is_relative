@@ -20,6 +20,7 @@ function inv_collect(x,y,radius)
      y+  radius > inv.y and y- radius < inv.y + inv.img:getHeight()*0.05 then
         inv.got = true
         inv.time = 5
+        stat_add()
     end
 end     
 

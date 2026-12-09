@@ -101,24 +101,7 @@ function love.load()
     
     
     
-    blur= love.graphics.newShader([[vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen){
-    
-    
-    
-    vec2 p  = 3.0/ love_ScreenSize.xy;
-    vec4 c= Texel(tex, uv) * 0.4;
-    c+= Texel (tex, uv + vec2(p.x,0)) * 0.15;
-    c+= Texel(tex, uv - vec2(p.x,0)) * 0.15;
-    c+= Texel(tex, uv + vec2(0,p.y)) * 0.15;
-    c+= Texel(tex, uv - vec2(0,p.y)) * 0.15;
-    return c* color;
-
-    
-    }
-
-
-
-    ]])
+   
 end
 
 
@@ -351,24 +334,18 @@ function love.draw()
 
 
     love.graphics.setColor(1,0.84,0)
-    love.graphics.print("coins:" .. coin, 2,35)
+    love.graphics.print("coins:"..coin_count, 2,35)
     love.graphics.setColor(1,1,1)
 
     if game_over == true then 
         love.graphics.setCanvas()
 
 
-        love.graphics.setShader(blur)
-        love.graphics.draw(canvas,0,0)
-        love.graphics.setShader()
         
-        love.graphics.setColor(0,0,0,0.3)
-        love.graphics.rectangle("fill",0,0,800,600)
-
         
 
 
-        stat_draw(timer,coin,over)
+        stat_draw(timer,coin_count,gameover)
         
         
         

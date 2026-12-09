@@ -20,6 +20,7 @@ function gb_collect(x,y,radius)
     y - radius < gb.y + gb.img:getHeight()*0.16 then
         gb.got = true
         gb.time = 10
+        stat_add()
     end
 end
 function gb_timer(dt)
