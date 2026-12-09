@@ -39,6 +39,7 @@ require("inv")
 
 require("gravity_booster")
 require("slow")
+require("stat")
 
 
 
@@ -350,7 +351,7 @@ function love.draw()
 
 
     love.graphics.setColor(1,0.84,0)
-    love.graphics.print("coins:" .. coin_count, 2,35)
+    love.graphics.print("coins:" .. coin, 2,35)
     love.graphics.setColor(1,1,1)
 
     if game_over == true then 
@@ -364,13 +365,13 @@ function love.draw()
         love.graphics.setColor(0,0,0,0.3)
         love.graphics.rectangle("fill",0,0,800,600)
 
-        love.graphics.setColor(1,1,1)
-        love.graphics.draw(gameover, width/2, height/2-65,0,1,1,gameover:getWidth()/2,gameover:getHeight()/2)
-        love.graphics.rectangle('fill', 290,345,220,50,10)
+        
 
-        love.graphics.setColor(0,0,0)
-        love.graphics.printf("lemme try !", 290,355,220, "center")
-        love.graphics.setColor(1,1,1)
+
+        stat_draw(timer,coin,over)
+        
+        
+        
     end
 
 end 
@@ -397,6 +398,7 @@ function restart()
             gb_reset()
 
             slow_reset()
+            stat_reset()
 end
 function love.mousepressed(mx,my,button)
     
