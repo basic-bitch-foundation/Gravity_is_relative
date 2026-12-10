@@ -99,6 +99,9 @@ function love.load()
     love.graphics.setNewFont(24)
     gameover =love.graphics.newImage("gameover.png")
     canvas = love.graphics.newCanvas()
+
+
+    spawn_rst()
     
     
     
@@ -202,6 +205,7 @@ function love.update(dt)
     
     slow_timer(dt)
     slow_collect(x,y,radius)
+    spawn(timer,x,camera_x,pillars,pillar_width)
     
     
     
@@ -378,6 +382,7 @@ function restart()
 
             slow_reset()
             stat_reset()
+            spawn_rst()
 end
 function love.mousepressed(mx,my,button)
     
