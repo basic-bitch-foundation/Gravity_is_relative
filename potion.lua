@@ -1,8 +1,8 @@
 local potion = {
-    x = 900,
+    x = 0,
     y = 500,
     img = love.graphics.newImage("potion.png"),
-    collected = false,
+    collected = true,
     time = 0,
     magnet_radius = 250,
     coin_spd = 800
@@ -79,9 +79,20 @@ function potion_coin(coins,x,y,velocity_x, velocity_y,dt)
     end
 end
 function coin_reset()
-    potion.collected =false
+    potion.collected =true
     potion.time = 0
 end   
+
+
+function potion_spawn(px,camera_x)
+    if potion.collected == true or potion.x + potion.img:getWidth()*0.05 < camera_x then
+        potion.x = px
+        potion.collected = false
+        return true
+    end
+    return false
+end
+
 
 
 

@@ -1,6 +1,6 @@
 local slow = {
-    x =4000, y= 540, img = love.graphics.newImage("slow.png"),
-    got = false,
+    x =0, y= 540, img = love.graphics.newImage("slow.png"),
+    got = true,
     time = 0
 }
 
@@ -50,9 +50,21 @@ function slow_bar()
 end
 
 function slow_reset()
-    slow.got = false
+    slow.got = true
     slow.time = 0
 end
+
+function slow_spawn(px,camera_x)
+
+    if slow.got == true or slow.x + slow.img:getWidth()*0.05 < camera_x then
+        slow.x = px 
+        slow.got = false
+        return true 
+    end
+    return false
+end
+
+
 
 
 

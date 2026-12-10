@@ -1,7 +1,7 @@
 local inv = {
-    x =2000, y= 540,
+    x =0, y= 540,
     img = love.graphics.newImage("inv.png"),
-    got = false,
+    got = true,
     time = 0
 
 }
@@ -53,8 +53,20 @@ end
 
 
 function inv_reset()
-    inv.got =false
+    inv.got =true
     inv.time = 0
+end
+
+
+function inv_spawn(px,camera_x)
+    if inv.got == true or inv.x + inv.img:getWidth()*0.05< camera_x then
+        inv.x = px 
+        inv.got = false
+        return true
+    end
+    return false 
+
+
 end
 
 
