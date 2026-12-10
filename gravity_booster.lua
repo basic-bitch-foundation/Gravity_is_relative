@@ -1,5 +1,5 @@
 local gb = {
-    x = 3000,y = 540,got = false, time = 0 ,
+    x = 0,y = 540,got = true, time = 0 ,
     img = love.graphics.newImage("gb.png")
 
 
@@ -59,7 +59,7 @@ function gb_mul()
     return 1
 end
 function gb_reset()
-    gb.got = false
+    gb.got = true
     gb.time=0
 end
 
@@ -68,5 +68,14 @@ end
 
 
 
+function gb_spawn(px,camera_x)
+    if gb.got == true or gb.x + gb.img:getWidth()*0.16 < camera_x then 
+        gb.x = px
+        gb.got = false
+        return true
+    end
+    return false
+end
 
-    
+
+

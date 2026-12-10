@@ -41,6 +41,8 @@ require("gravity_booster")
 require("slow")
 require("stat")
 
+require("spawn")
+
 
 
 local play = false
@@ -150,7 +152,7 @@ function love.update(dt)
 
 
     if timer >= 3 then
-        velocity_x = speed *1.1  ^((timer-3)/60) * slow_mul()
+        velocity_x = speed *1.9  ^((timer-3)/60) * slow_mul()
     end
 
 
