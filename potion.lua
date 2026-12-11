@@ -21,8 +21,7 @@ function potion_collect(x,y,radius)
     x-radius < potion.x + potion.img:getWidth()*0.05 and
     y + radius > potion.y and
     y-radius<  potion.y+ potion.img:getHeight()*0.05 then
-        potion.collected = true
-        
+        potion.collected = true        
         potion.time = 10
         stat_add()
         announce("potion")

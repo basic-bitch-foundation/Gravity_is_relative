@@ -1,6 +1,7 @@
 local x = 200                                                                                                                                                                          
 local y = 300
-local radius = 20 
+local radius = 20
+local radius_y = 110
 local velocity_y = 0
 local gravity = 1000*6
 
@@ -17,8 +18,8 @@ local bg
 local sprites= {}
 local frame = 1
 local anim_timer = 0
-local anim_speed = 1/12
-local sprite_y = 3
+local anim_speed = 1/6
+local sprite_y = 1.7
 
 
 local pillars = {}
@@ -82,9 +83,9 @@ function love.load()
         local gap = math.random(min_gap, max_gap)
         local coin_y
         if math.random(1,2) ==1 then
-            coin_y = floorY - radius
+            coin_y = floorY - radius_y
         else 
-            coin_y = ceilingY +20  +radius
+            coin_y = ceilingY +20  +radius_y
         end
         for i = 1 ,3 do 
             table.insert(coins, {
@@ -146,11 +147,11 @@ function love.update(dt)
 
     if gravity_flip == false then
         velocity_y = velocity_y + gravity*gb_mul()*dt
-        sprite_y =3
+        sprite_y =1.7
 
     elseif gravity_flip == true then
         velocity_y = velocity_y -gravity*gb_mul()*dt
-        sprite_y = -3
+        sprite_y = -1.7
     end
 
  
@@ -175,19 +176,20 @@ function love.update(dt)
 
     
 
-    if y + radius >= floorY then 
-        y = floorY-radius 
+    if y + radius_y >= floorY then 
+        y = floorY-radius_y
         velocity_y = 0
         
     end
     
-    if y-radius <= ceilingY + 20 then
-        y = ceilingY + radius+ 20
+    if y-radius_y <= ceilingY + 20 then
+        y = ceilingY + radius_y+ 20
         velocity_y = 0
         
     end
     for i, pillar in ipairs(pillars) do 
-        if inv_on()==false and x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius > pillar.y and y- radius < pillar.y + pillar.height then
+        if inv_on()==false and x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius_y > pillar.y and 
+        y- radius_y < pillar.y + pillar.height then
             game_over = true
             return
         end
@@ -215,16 +217,16 @@ function love.update(dt)
     slow_timer(dt)
     
     spawn(timer,x,camera_x,pillars,pillar_width)
-    if potion_collect(x,y,radius) then
+    if potion_collect(x,y,radius_y) then
         return 
     end
-    if inv_collect(x,y,radius) then 
+    if inv_collect(x,y,radius_y) then 
         return
     end
-    if slow_collect(x,y,radius) then
+    if slow_collect(x,y,radius_y) then
         return 
     end
-    if gb_collect(x,y,radius) then 
+    if gb_collect(x,y,radius_y) then 
 
         return 
 
@@ -349,7 +351,7 @@ function love.draw()
 
 
     love.graphics.setColor(1,1,1)
-    love.graphics.draw(sprites[frame], x, y,0,3,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
+    love.graphics.draw(sprites[frame], x, y,0,1.7,sprite_y,sprites[frame]:getWidth()/2 , sprites[frame ]:getHeight()/2 )
     love.graphics.pop()
 
 
@@ -404,7 +406,7 @@ function restart()
             timer=0
             frame=1
             anim_timer= 0
-            sprite_y = 3
+            sprite_y = 1.7
             pillars= {}
             coins = {}
             pillar_gap = 1000
