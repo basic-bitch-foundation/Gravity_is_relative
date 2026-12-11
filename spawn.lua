@@ -12,6 +12,10 @@ function spawn_rst()
     last = 0
 
 end
+
+
+
+
 function spawn(timer,x,camera_x,pillars,pillar_width)
     for i = 1, #pillars - 1 do
         local px = (pillars[i].x + pillar_width + pillars[i+1].x)/ 2
@@ -32,10 +36,11 @@ function spawn(timer,x,camera_x,pillars,pillar_width)
             end
             last = px 
             return
-            
+        
         end
     end
 end
+
 
 
 

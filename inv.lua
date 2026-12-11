@@ -11,13 +11,13 @@ local inv = {
 function inv_draw()
     if inv.got == false then
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(inv.img, inv.x,inv.y, 0 , 0.05, 0.05)
+        love.graphics.draw(inv.img, inv.x,inv.y, 0 , 0.005, 0.005)
     end 
 end
 
 function inv_collect(x,y,radius,radius_y)
-    if inv.got == false and x + radius > inv.x and x-radius < inv.x + inv.img:getWidth()*0.05 and 
-     y+  radius_y > inv.y and y- radius_y < inv.y + inv.img:getHeight()*0.05 then
+    if inv.got == false and x + radius > inv.x and x-radius < inv.x + inv.img:getWidth()*0.005 and 
+     y+  radius_y > inv.y and y- radius_y < inv.y + inv.img:getHeight()*0.005 then
         inv.got = true
         inv.time = 5
         stat_add()
@@ -33,6 +33,7 @@ function inv_timer(dt)
         inv.time = inv.time -dt
     end
 end
+
 
 function inv_bar()
     if inv.time> 0 then 
