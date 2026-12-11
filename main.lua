@@ -114,6 +114,12 @@ end
 
 
 function love.update(dt)
+    if ann_timer(dt) then
+        return
+    end
+
+    
+    
     if play == false or game_over == true then
         return
     end
@@ -197,19 +203,35 @@ function love.update(dt)
     
     
     potion_timer(dt)
-    potion_collect(x,y,radius)
+    
     potion_coin(coins,x,y,velocity_x,velocity_y,dt)
 
     inv_timer(dt)
-    inv_collect(x,y,radius)
+    
 
     gb_timer(dt)
-    gb_collect(x,y,radius)
+    
     
     slow_timer(dt)
-    slow_collect(x,y,radius)
-    spawn(timer,x,camera_x,pillars,pillar_width)
     
+    spawn(timer,x,camera_x,pillars,pillar_width)
+    if potion_collect(x,y,radius) then
+        return 
+    end
+    if inv_collect(x,y,radius) then 
+        return
+    end
+    if slow_collect(x,y,radius) then
+        return 
+    end
+    if gb_collect(x,y,radius) then 
+
+        return 
+
+    end
+
+
+
     
     
     
@@ -243,6 +265,10 @@ end
 
 
 function love.keypressed(key)
+    if ann_on()then
+        return 
+
+    end
     if key == "space" then
         if game_over == true then
             restart()
@@ -250,7 +276,12 @@ function love.keypressed(key)
             gravity_flip = not gravity_flip
         end
     end
+
+    if ann_on() then
+        return
+    end
 end
+
 
 
 function love.draw()
@@ -334,17 +365,19 @@ function love.draw()
     gb_bar()
 
     slow_bar()
+    
 
 
+    
     
 
 
 
 
-
-    love.graphics.setColor(1,0.84,0)n
+    love.graphics.setColor(1,0.84,0)
     love.graphics.print("coins:"..coin_count, 2,35)
     love.graphics.setColor(1,1,1)
+    ann_draw()
 
     if game_over == true then 
         love.graphics.setCanvas()
@@ -382,10 +415,12 @@ function restart()
 
             inv_reset()
             gb_reset()
-
             slow_reset()
             stat_reset()
             spawn_rst()
+            ann_reset()
+
+
 end
 function love.mousepressed(mx,my,button)
     

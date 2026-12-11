@@ -17,6 +17,8 @@ function slow_collect(x,y,radius)
         slow.got = true
         slow.time = 10
         stat_add()
+        announce("slow")
+        return true
     end
 end
 

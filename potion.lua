@@ -22,8 +22,11 @@ function potion_collect(x,y,radius)
     y + radius > potion.y and
     y-radius<  potion.y+ potion.img:getHeight()*0.05 then
         potion.collected = true
+        
         potion.time = 10
         stat_add()
+        announce("potion")
+        return true
     end
 end
 
@@ -88,7 +91,7 @@ function potion_spawn(px,camera_x)
     if potion.collected == true or potion.x + potion.img:getWidth()*0.05 < camera_x then
         potion.x = px
         potion.collected = false
-        announce("potion")
+        
         return true
     end
     return false

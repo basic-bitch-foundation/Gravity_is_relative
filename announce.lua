@@ -57,7 +57,7 @@ function ann_draw()
         love.graphics.setColor(0,0,0,0.5)
         love.graphics.rectangle("fill",0,0,800,600)
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(img,400,300,0,0.3,0.3,img:getWidht()/2, img.getHeight()/2)
+        love.graphics.draw(img,400,300,0,0.3,0.3,img:getWidth()/2, img:getHeight()/2)
     end
 end
 

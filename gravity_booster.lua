@@ -21,6 +21,8 @@ function gb_collect(x,y,radius)
         gb.got = true
         gb.time = 10
         stat_add()
+        announce("gb")
+        return true
     end
 end
 function gb_timer(dt)

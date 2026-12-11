@@ -21,6 +21,8 @@ function inv_collect(x,y,radius)
         inv.got = true
         inv.time = 5
         stat_add()
+        announce("inv")
+        return true
     end
 end     
 
@@ -62,7 +64,7 @@ function inv_spawn(px,camera_x)
     if inv.got == true or inv.x + inv.img:getWidth()*0.05< camera_x then
         inv.x = px 
         inv.got = false
-        announce(inv)
+        
         return true
     end
     return false 
