@@ -11,9 +11,9 @@ function slow_draw()
     end
 end
 
-function slow_collect(x,y,radius)
+function slow_collect(x,y,radius,radius_y)
     if slow.got == false and x + radius > slow.x and x - radius < slow.x + slow.img:getWidth()*0.05 and 
-    y+ radius > slow.y and y- radius < slow.y + slow.img:getHeight()*0.05 then
+    y+ radius_y > slow.y and y- radius_y < slow.y + slow.img:getHeight()*0.05 then
         slow.got = true
         slow.time = 10
         stat_add()

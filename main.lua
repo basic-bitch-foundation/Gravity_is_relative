@@ -17,8 +17,8 @@ local bg
 
 local sprites= {}
 local frame = 1
-local anim_timer = 0
-local anim_speed = 1/6
+local anim_timer = 3
+local anim_speed = 1/8
 local sprite_y = 1.7
 
 
@@ -217,16 +217,16 @@ function love.update(dt)
     slow_timer(dt)
     
     spawn(timer,x,camera_x,pillars,pillar_width)
-    if potion_collect(x,y,radius_y) then
+    if potion_collect(x,y,radius,radius_y) then
         return 
     end
-    if inv_collect(x,y,radius_y) then 
+    if inv_collect(x,y,radius,radius_y) then 
         return
     end
-    if slow_collect(x,y,radius_y) then
+    if slow_collect(x,y,radius,radius_y) then
         return 
     end
-    if gb_collect(x,y,radius_y) then 
+    if gb_collect(x,y,radius,radius_y) then 
 
         return 
 

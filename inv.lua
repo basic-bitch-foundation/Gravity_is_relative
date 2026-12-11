@@ -15,9 +15,9 @@ function inv_draw()
     end 
 end
 
-function inv_collect(x,y,radius)
+function inv_collect(x,y,radius,radius_y)
     if inv.got == false and x + radius > inv.x and x-radius < inv.x + inv.img:getWidth()*0.05 and 
-     y+  radius > inv.y and y- radius < inv.y + inv.img:getHeight()*0.05 then
+     y+  radius_y > inv.y and y- radius_y < inv.y + inv.img:getHeight()*0.05 then
         inv.got = true
         inv.time = 5
         stat_add()

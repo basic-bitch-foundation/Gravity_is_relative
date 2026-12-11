@@ -15,9 +15,9 @@ function gb_draw()
     end
 end
 
-function gb_collect(x,y,radius)
-    if gb.got == false and x + radius > gb.x and x - radius < gb.x + gb.img:getWidth()*0.16 and y + radius> gb.y and
-    y - radius < gb.y + gb.img:getHeight()*0.16 then
+function gb_collect(x,y,radius,radius_y)
+    if gb.got == false and x + radius > gb.x and x - radius < gb.x + gb.img:getWidth()*0.16 and y + radius_y> gb.y and
+    y - radius_y < gb.y + gb.img:getHeight()*0.16 then
         gb.got = true
         gb.time = 10
         stat_add()

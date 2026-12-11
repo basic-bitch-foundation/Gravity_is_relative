@@ -15,7 +15,7 @@ end
 function spawn(timer,x,camera_x,pillars,pillar_width)
     for i = 1, #pillars - 1 do
         local px = (pillars[i].x + pillar_width + pillars[i+1].x)/ 2
-        if px > x + 120 and px > last then 
+        if  px > camera_x + love.graphics.getWidth()  and px > last then 
             if timer >= potion and potion_spawn(px,camera_x) then
                 potion = timer + math.random(8,20)
 

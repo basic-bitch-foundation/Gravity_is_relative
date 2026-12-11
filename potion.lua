@@ -11,16 +11,17 @@ local potion = {
 function potion_draw()
     if potion.collected == false  then
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(potion.img,potion.x,potion.y,0,0.05,0.05)
+    
+        love.graphics.draw(potion.img,potion.x,potion.y,0,0.09,0.09)
     end
 
     
 end
-function potion_collect(x,y,radius)
+function potion_collect(x,y,radius,radius_y)
     if potion.collected == false and x + radius >potion.x and 
-    x-radius < potion.x + potion.img:getWidth()*0.05 and
-    y + radius > potion.y and
-    y-radius<  potion.y+ potion.img:getHeight()*0.05 then
+    x-radius < potion.x + potion.img:getWidth()*0.09 and
+    y + radius_y > potion.y and
+    y-radius_y<  potion.y+ potion.img:getHeight()*0.09 then
         potion.collected = true        
         potion.time = 10
         stat_add()
