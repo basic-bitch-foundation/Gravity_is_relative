@@ -88,6 +88,7 @@ function potion_spawn(px,camera_x)
     if potion.collected == true or potion.x + potion.img:getWidth()*0.05 < camera_x then
         potion.x = px
         potion.collected = false
+        announce("potion")
         return true
     end
     return false

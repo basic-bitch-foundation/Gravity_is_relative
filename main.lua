@@ -1,4 +1,4 @@
-local x = 400                                                                                                                                                                          
+local x = 200                                                                                                                                                                          
 local y = 300
 local radius = 20 
 local velocity_y = 0
@@ -42,6 +42,9 @@ require("slow")
 require("stat")
 
 require("spawn")
+
+
+require("announce")
 
 
 
@@ -122,7 +125,7 @@ function love.update(dt)
         anim_timer = anim_timer -anim_speed
     end
     x = x + velocity_x*dt
-    camera_x = x- 400
+    camera_x = x- 200
     while pillar_gap < camera_x + love.graphics.getWidth() + 600 do 
         pillar()
     end
@@ -324,7 +327,7 @@ function love.draw()
 
     
     
-    
+
     
     potion_bar()
     inv_bar()
@@ -339,7 +342,7 @@ function love.draw()
 
 
 
-    love.graphics.setColor(1,0.84,0)
+    love.graphics.setColor(1,0.84,0)n
     love.graphics.print("coins:"..coin_count, 2,35)
     love.graphics.setColor(1,1,1)
 
@@ -359,7 +362,7 @@ function love.draw()
 
 end 
 function restart()
-    x = 400 
+            x = 200 
             y=300
             velocity_x = 0
             velocity_y = 0
