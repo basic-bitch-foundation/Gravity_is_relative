@@ -11,7 +11,7 @@ local inv = {
 function inv_draw()
     if inv.got == false then
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(inv.img, inv.x,inv.y, 0 , 0.005, 0.005)
+        love.graphics.draw(inv.img, inv.x,inv.y, 0 , 0.09, 0.09)
     end 
 end
 

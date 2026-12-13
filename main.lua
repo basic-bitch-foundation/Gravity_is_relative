@@ -1,6 +1,6 @@
 local x = 200                                                                                                                                                                          
 local y = 300
-local radius = 20
+local radius = 8
 local radius_y = 110
 local velocity_y = 0
 local gravity = 1000*6
@@ -65,6 +65,11 @@ local coin_count = 0
 
 
 function love.load()
+    sounds= {
+        jump = love.audio.newSource("jump.wav","static"),
+        perk_coll = love.audio.newSource("perk_coll.wav","static"),
+        struck = love.audio.newSource("struck.wav","static")
+    }
 
     function pillar()
         local height= math.random(min_height , max_height)
@@ -191,6 +196,7 @@ function love.update(dt)
         if inv_on()==false and x + radius > pillar.x and x-  radius < pillar.x + pillar_width and y+ radius_y > pillar.y and 
         y- radius_y < pillar.y + pillar.height then
             game_over = true
+            sounds.struck:play()
             return
         end
         
@@ -276,6 +282,9 @@ function love.keypressed(key)
             restart()
         elseif play == true then
             gravity_flip = not gravity_flip
+            sounds.jump:stop()
+            sounds.jump:seek(0.05)
+            sounds.jump:play()
         end
     end
 

@@ -7,13 +7,13 @@ local slow = {
 function slow_draw()
     if slow.got == false then
         love.graphics.setColor(1,1,1)
-        love.graphics.draw( slow.img,slow.x,slow.y,0.05 ,0.05)
+        love.graphics.draw( slow.img,slow.x,slow.y,0.07 ,0.07)
     end
 end
 
 function slow_collect(x,y,radius,radius_y)
-    if slow.got == false and x + radius > slow.x and x - radius < slow.x + slow.img:getWidth()*0.05 and 
-    y+ radius_y > slow.y and y- radius_y < slow.y + slow.img:getHeight()*0.05 then
+    if slow.got == false and x + radius > slow.x and x - radius < slow.x + slow.img:getWidth()*0.07 and 
+    y+ radius_y > slow.y and y- radius_y < slow.y + slow.img:getHeight()*0.07 then
         slow.got = true
         slow.time = 10
         stat_add()

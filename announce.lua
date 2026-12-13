@@ -18,7 +18,8 @@ function announce(perk)
     elseif perk == "slow" then
         img = slow_ann
     end
-    time = 2
+    time = 1
+    sounds.perk_coll:play()
 end
 
 
