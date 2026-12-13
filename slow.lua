@@ -1,5 +1,5 @@
 local slow = {
-    x =0, y= 540, img = love.graphics.newImage("slow.png"),
+    x =0, y= 500, img = love.graphics.newImage("slow.png"),
     got = true,
     time = 0
 }

@@ -1,5 +1,5 @@
 local inv = {
-    x =0, y= 540,
+    x =0, y= 500,
     img = love.graphics.newImage("inv.png"),
     got = true,
     time = 0

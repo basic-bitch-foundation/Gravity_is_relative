@@ -1,5 +1,5 @@
 local gb = {
-    x = 0,y = 540,got = true, time = 0 ,
+    x = 0,y = 500,got = true, time = 0 ,
     img = love.graphics.newImage("gb.png")
 
 
@@ -11,7 +11,7 @@ local gb = {
 function gb_draw()
     if gb.got == false then 
         love.graphics.setColor(1,1,1)
-        love.graphics.draw(gb.img,gb.x,gb.y,0,0.16,0.16)
+        love.graphics.draw(gb.img,gb.x,gb.y,0,0.07,0.07)
     end
 end
 
